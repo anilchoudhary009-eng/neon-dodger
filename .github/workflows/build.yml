@@ -22,6 +22,22 @@ jobs:
         run: |
           pip install --user --upgrade buildozer cython==0.29.33
           echo "$HOME/.local/bin" >> $GITHUB_PATH
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+
+          spec = importlib.util.find_spec("buildozer.targets.android")
+          path = Path(spec.origin)
+          source = path.read_text()
+          old = "            build_tools_versions.append(parse(version))"
+          new = (
+              "            if all(part.isdigit() for part in version.split('.')):\n"
+              "                build_tools_versions.append(parse(version))"
+          )
+          if old not in source:
+              raise RuntimeError("Buildozer build-tools selection block changed")
+          path.write_text(source.replace(old, new))
+          PY
 
       - name: Build APK
         run: |
