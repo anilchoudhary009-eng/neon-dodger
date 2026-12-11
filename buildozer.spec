@@ -5,7 +5,7 @@ package.domain = com.anilkumar
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,wav,ogg
 version = 1.0
-requirements = python3,kivy
+requirements = python3,kivy,charset-normalizer==3.3.2
 icon.filename = %(source.dir)s/icon.png
 orientation = portrait
 fullscreen = 1
