@@ -1,19 +1,33 @@
+
 [app]
+
 title = Neon Dodger
 package.name = neondodger
-package.domain = com.anilkumar
+package.domain = com.neondodger
+
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas,wav,ogg
+source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf,ogg,wav
+
 version = 1.0
-requirements = python3,kivy,charset-normalizer==3.3.2
-icon.filename = %(source.dir)s/icon.png
+
+requirements = python3,kivy
+
 orientation = portrait
 fullscreen = 1
-android.archs = arm64-v8a
-android.api = 33
-android.minapi = 24
+
+# Android settings
+android.api = 35
+android.minapi = 23
+android.archs = arm64-v8a, armeabi-v7a
+
+android.allow_backup = False
 android.accept_sdk_license = True
 
+# Permissions
+android.permissions = INTERNET
+
+# Build settings
 [buildozer]
+
 log_level = 2
 warn_on_root = 1
