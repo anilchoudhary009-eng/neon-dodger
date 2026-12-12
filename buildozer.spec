@@ -11,7 +11,6 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas,json,ttf,ogg,wav
 version = 1.0
 
 requirements = python3,kivy
-android.ndk = 25b
 p4a.branch = v2024.01.21
 
 orientation = portrait
