@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 permissions:
   contents: read
@@ -13,7 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout project
@@ -30,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
+      - name: Install Linux dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -43,7 +44,26 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer cython==0.29.34
 
-      - name: Build APK
+      - name: Force stable Android SDK packages
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text()
+
+          old = "self._sdkmanager('--list')"
+          new = "self._sdkmanager('--list', '--channel=0')"
+
+          if old not in source:
+              raise SystemExit("Buildozer source pattern not found")
+
+          path.write_text(source.replace(old, new, 1))
+          print("Stable SDK channel patch applied")
+          PY
+
+      - name: Build Neon Dodger APK
         run: buildozer -v android debug
 
       - name: Upload APK
