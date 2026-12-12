@@ -31,13 +31,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Linux dependencies
+            - name: Install Linux dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev \
-            cmake libffi-dev libssl-dev automake gettext
+            git zip unzip autoconf libtool libltdl-dev \
+            pkg-config zlib1g-dev libncurses5-dev \
+            libncursesw5-dev cmake libffi-dev libssl-dev \
+            automake autopoint gettext
 
       - name: Install Buildozer
         run: |
