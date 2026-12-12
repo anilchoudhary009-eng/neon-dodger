@@ -63,6 +63,36 @@ jobs:
           print("Stable SDK channel patch applied")
           PY
 
+      - name: Filter Android preview build-tools
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text()
+
+          pattern = r'(?m)^(\s*)build_tools_versions\.append\(parse\(version\)\)\s*$'
+
+          replacement = (
+              r'\1if not any(tag in version.lower() '
+              r'for tag in ("rc", "alpha", "beta")):\n'
+              r'\1    build_tools_versions.append(parse(version))'
+          )
+
+          updated, count = re.subn(pattern, replacement, source, count=1)
+
+          if count != 1:
+              raise SystemExit("Could not patch Buildozer SDK version selection")
+
+          path.write_text(updated)
+          print("Preview Build Tools filter applied successfully")
+          PY
+
+      - name: Build Neon Dodger APK
+        run: buildozer -v android debug
+
       - name: Build Neon Dodger APK
         run: buildozer -v android debug
 
