@@ -1,5 +1,5 @@
 [app]
-title = Neon Dodger
+title = Neon Game Hub
 package.name = neondodger
 package.domain = com.anilkumar
 source.dir = .
